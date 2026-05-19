@@ -1,0 +1,17 @@
+{
+  "name": "my-microservice",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "echo \"No tests defined\" && exit 0",
+    "build": "mkdir -p dist && cp -r *.js dist/",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.46.0"
+  }
+}
