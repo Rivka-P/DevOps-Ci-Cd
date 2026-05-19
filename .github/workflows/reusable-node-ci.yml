@@ -1,4 +1,4 @@
-name: Reusable Node.js CI
+name: Reusable Node.js CI with Security
 
 on:
   workflow_call:
@@ -24,3 +24,24 @@ jobs:
         with:
           name: build-artifacts
           path: dist/
+
+  security-scan:
+    needs: build-test-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      # CodeQL Analysis
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v2
+        with:
+          languages: javascript
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v2
+
+      # Trivy Scan
+      - name: Run Trivy Scan
+        uses: aquasecurity/trivy-action@v2
+        with:
+          scan-type: fs
+          format: table
